@@ -13,10 +13,11 @@
 
 | Language | File | Description |
 |-----------|------|-------------|
-| 🇻🇳 Vietnamese | [src/gemini-bot.vi.gs](src/gemini-bot.vi.gs) | Full Vietnamese version |
-| 🌍 English | [src/gemini-bot.en.gs](src/gemini-bot.en.gs) | Full English version |
+| 🇻🇳 Vietnamese | [src/gemini-bot.vi.gs](src/gemini-bot.vi.gs) | Full Vietnamese version (main) |
 
-Each version is a **stand-alone file** — just copy it into Google Apps Script, set your keys, and deploy.  
+> **Note:** Currently only Vietnamese version is available. English version coming soon!
+
+This is a **stand-alone file** — just copy it into Google Apps Script, configure your secrets, and deploy.  
 No external servers, no database setup — everything runs on your Google account.
 
 ---
@@ -54,13 +55,15 @@ gemini-finance-bot/
 ├── README.md
 ├── LICENSE
 ├── src/
-│   ├── gemini-bot.en.gs
-│   └── gemini-bot.vi.gs
+│   ├── gemini-bot.vi.gs      # Main bot code (Vietnamese)
+│   ├── secrets.gs             # Template for configuration (SAFE to commit)
+│   ├── secret.gs              # Your actual secrets (NEVER commit - gitignored)
+│   └── appsscript.json        # Apps Script manifest
 ├── assets/
 │   ├── demo-telegram.png
-│   ├── sheet-sample.png
-│   └── setup-guide.png
-└── .gitignore
+│   ├── demo-telegram-undo.png
+│   └── sheet-sample.png
+└── .gitignore                 # Includes secret.gs
 ```
 
 ---
@@ -135,7 +138,57 @@ If it’s a group chat, the ID usually starts with a minus sign (e.g. `-50375572
 2. Click **Create API key**  
 3. Copy your **GEMINI_KEY**
 
+> [!TIP]
+> **Support Multiple Keys:** You can provide multiple API keys separated by commas (e.g., `KEY1,KEY2,KEY3`). The bot will automatically switch to the next key if one hits its quota or fails.
+
 > ⚠️ Note: Gemini API has a **free quota** — no billing needed for personal use.
+
+---
+
+---
+
+## 🔐 Security: Managing Secrets
+
+> **⚠️ CRITICAL:** Never commit your actual API keys, tokens, or credentials to Git!
+
+### Setup Process:
+
+1. **Copy the template:**
+   ```bash
+   cp src/secrets.gs src/secret.gs
+   ```
+
+2. **Edit `src/secret.gs`** with your real credentials:
+   ```js
+   const BOT_TOKEN  = 'YOUR_ACTUAL_TELEGRAM_TOKEN';
+   // Single key or multiple keys separated by commas:
+   const GEMINI_KEY = 'YOUR_KEY_1,YOUR_KEY_2'; 
+   const SHEET_ID   = 'YOUR_ACTUAL_SHEET_ID';
+   const ADMIN_CHAT_ID = 'YOUR_ACTUAL_CHAT_ID';
+   ```
+
+3. **Verify `.gitignore`** includes `secret.gs`:
+   ```bash
+   # Secret files
+   secret.gs
+   ```
+
+### File Roles:
+
+| File | Purpose | Safe to Commit? |
+|------|---------|-----------------|
+| `secrets.gs` | Template with placeholders | ✅ YES |
+| `secret.gs` | Your actual credentials | ❌ NO (gitignored) |
+
+### Before Pushing to Git:
+
+```bash
+# Check what will be committed
+git status
+
+# Verify secret.gs is NOT listed
+# If it appears, DO NOT commit!
+```
 
 ---
 
@@ -143,16 +196,12 @@ If it’s a group chat, the ID usually starts with a minus sign (e.g. `-50375572
 
 1. Go to [https://script.google.com](https://script.google.com)  
 2. Create a new project → name it `Gemini Finance Bot`  
-3. Copy all code from:
-   - English → [src/gemini-bot.en.gs](src/gemini-bot.en.gs)
-   - Vietnamese → [src/gemini-bot.vi.gs](src/gemini-bot.vi.gs)
-4. Replace your credentials:
-   ```js
-   const BOT_TOKEN  = "YOUR_TELEGRAM_TOKEN";
-   const GEMINI_KEY = "YOUR_GEMINI_API_KEY";
-   const SHEET_ID   = "YOUR_SHEET_ID";
-   const ADMIN_CHAT_ID = "YOUR_CHAT_ID";
-   ```
+3. **Delete the default `Code.gs` file**
+4. **Upload TWO files:**
+   - Copy content from [src/gemini-bot.vi.gs](src/gemini-bot.vi.gs) → Create new file `gemini-bot.vi.gs`
+   - Copy content from your local `src/secret.gs` → Create new file `secret.gs`
+
+> **Important:** Apps Script will execute both files together. The `secret.gs` provides configuration constants used by `gemini-bot.vi.gs`.
 
 ---
 

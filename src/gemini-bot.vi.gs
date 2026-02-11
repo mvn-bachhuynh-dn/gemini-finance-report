@@ -320,7 +320,7 @@ Tên người dùng: "${userName}"
       const keySnippet = "..." + key.slice(-4);
       Logger.log(`Using API Key ${keySnippet}`);
       
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${key}`;
       let payload = {
         contents: [{
           parts: [{ text: prompt }]
@@ -418,9 +418,10 @@ Tên người dùng: "${userName}"
 }
 
 const CATEGORY_GROUPS = {
-  "ăn uống": ["ăn", "cafe", "nước", "nhậu", "siêu thị", "chợ", "bún", "phở", "cơm"],
+  "hóa đơn": ["hóa đơn", "tiền điện", "tiền nước", "internet", "wifi", "cước", "gas", "điện thoại"],
+  "ăn uống": ["ăn", "cafe", "trà", "sữa", "nhậu", "siêu thị", "chợ", "bún", "phở", "cơm", "lẩu", "nướng"],
   "di chuyển": ["xe", "grab", "taxi", "xăng", "đỗ", "gửi", "bảo dưỡng"],
-  "nhà cửa": ["điện", "nước", "net", "nhà", "gas", "chung cư", "phí quản lý"],
+  "nhà cửa": ["nhà", "chung cư", "phí quản lý", "nội thất", "gia dụng"],
   "mua sắm": ["mua", "quần áo", "mỹ phẩm", "giày", "túi"],
   "sức khỏe": ["thuốc", "khám", "gym", "spa", "bệnh"],
   "giải trí": ["phim", "game", "du lịch", "vé"],
